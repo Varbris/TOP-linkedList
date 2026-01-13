@@ -29,6 +29,16 @@ class LinkedList {
       current.nextNode = newNode;
     }
   }
+
+  prepend(data) {
+    let temp;
+    if (this.head.nextNode !== null) {
+      const newNode = new Node(data);
+      temp = this.head;
+      newNode.nextNode = this.head;
+      this.head = newNode;
+    }
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -37,3 +47,5 @@ element1.nextNode = element2;
 
 const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
+myLinkList.prepend("ucing");
+console.log(myLinkList.head);
