@@ -134,6 +134,16 @@ class LinkedList {
       return foundNode[0];
     }
   }
+  toString() {
+    let current = this.head;
+    let value = "";
+    while (current !== null) {
+      value = value.concat("(", current.value, ")", " ", "-> ");
+      current = current.nextNode;
+    }
+    value = value.concat("null");
+    return value;
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -144,4 +154,4 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
-console.log(myLinkList.findIndex("ucing"));
+console.log(myLinkList.toString());
