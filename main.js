@@ -10,6 +10,14 @@ class LinkedList {
     this.head = head;
   }
 
+  traversing() {
+    let temp = this.head;
+    while (temp !== null) {
+      console.log(temp);
+      temp = temp.nextNode;
+    }
+  }
+
   append(data) {
     const newNode = new Node(data);
 
@@ -31,4 +39,4 @@ element1.nextNode = element2;
 
 const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
-console.log(myLinkList.head);
+console.log(myLinkList.traversing());
