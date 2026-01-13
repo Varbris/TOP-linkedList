@@ -100,6 +100,17 @@ class LinkedList {
     let temp = this.head.nextNode;
     this.head = temp;
   }
+  contains(value) {
+    let current = this.head;
+    while (current !== null) {
+      if (current.value === value) {
+        return true;
+      } else {
+        return false;
+      }
+      current = current.nextNode;
+    }
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -110,4 +121,4 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
-console.log(myLinkList.head);
+console.log(myLinkList.contains("test"));
