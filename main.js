@@ -115,6 +115,25 @@ class LinkedList {
       return true;
     }
   }
+  findIndex(value) {
+    let current = this.head;
+    let currentIndex = 0;
+    let foundNode = [];
+    while (current !== null) {
+      if (current.value === value) {
+        foundNode.push(currentIndex);
+      }
+      current = current.nextNode;
+      currentIndex++;
+    }
+    if (foundNode.length === 0) {
+      return -1;
+    } else if (foundNode.length > 1) {
+      return foundNode[0];
+    } else {
+      return foundNode[0];
+    }
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -125,4 +144,4 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
-console.log(myLinkList.contains("elephant"));
+console.log(myLinkList.findIndex("ucing"));
