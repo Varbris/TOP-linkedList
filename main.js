@@ -42,8 +42,8 @@ class LinkedList {
 
   size() {
     let temp = this.head;
-    let result = 1;
-    while (temp.nextNode !== null) {
+    let result = 0;
+    while (temp !== null) {
       temp = temp.nextNode;
       result++;
     }
@@ -66,6 +66,33 @@ class LinkedList {
       return undefined;
     }
   }
+  getListLength(list) {
+    let length = 0;
+    let current = list;
+    while (current !== null) {
+      current = current.nextNode;
+      length++;
+    }
+    return length;
+  }
+  at(index) {
+    let current = this.head;
+    let currentIndex = 0;
+    let listLength = this.getListLength(current);
+
+    if (index > listLength) {
+      return undefined;
+    } else {
+      while (current !== null && currentIndex < listLength) {
+        if (currentIndex === index) {
+          break;
+        }
+        currentIndex++;
+        current = current.nextNode;
+      }
+    }
+    return current === null ? current : current.value;
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -75,4 +102,4 @@ element1.nextNode = element2;
 const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
-console.log(myLinkList.tail());
+console.log(myLinkList.at(5));
