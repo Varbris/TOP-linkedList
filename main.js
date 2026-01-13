@@ -49,6 +49,14 @@ class LinkedList {
     }
     return result;
   }
+
+  headCheck() {
+    if (this.head !== null) {
+      return this.head.value;
+    } else {
+      return undefined;
+    }
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -58,5 +66,4 @@ element1.nextNode = element2;
 const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
-console.log(myLinkList.head.nextNode);
-console.log(myLinkList.size());
+console.log(myLinkList.headCheck());
