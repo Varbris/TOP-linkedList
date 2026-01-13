@@ -104,11 +104,15 @@ class LinkedList {
     let current = this.head;
     while (current !== null) {
       if (current.value === value) {
-        return true;
-      } else {
-        return false;
+        break;
       }
       current = current.nextNode;
+    }
+    current = current == null ? current : current.value;
+    if (current == null || current !== value) {
+      return false;
+    } else {
+      return true;
     }
   }
 }
@@ -121,4 +125,4 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
-console.log(myLinkList.contains("test"));
+console.log(myLinkList.contains("elephant"));
