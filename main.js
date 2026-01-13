@@ -93,6 +93,13 @@ class LinkedList {
     }
     return current === null ? current : current.value;
   }
+  pop() {
+    if (this.head == null) {
+      return undefined;
+    }
+    let temp = this.head.nextNode;
+    this.head = temp;
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -102,4 +109,5 @@ element1.nextNode = element2;
 const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
-console.log(myLinkList.at(5));
+
+console.log(myLinkList.head);
