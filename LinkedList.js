@@ -5,7 +5,7 @@ class Node {
   }
 }
 
-class LinkedList {
+export class LinkedList {
   constructor(head = null) {
     this.head = head;
   }
@@ -206,17 +206,7 @@ class LinkedList {
       this.head = temp;
     } else {
       previous.nextNode = temp;
+      current = previous;
     }
   }
 }
-
-const element1 = new Node("jiraffe");
-const element2 = new Node("elephant");
-element1.nextNode = element2;
-
-const myLinkList = new LinkedList(element1);
-myLinkList.append("maung");
-myLinkList.prepend("ucing");
-
-myLinkList.removeAt(4);
-console.log(myLinkList.toString());
