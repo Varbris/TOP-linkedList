@@ -179,9 +179,35 @@ class LinkedList {
       current = current.nextNode;
     });
     current.nextNode = temp;
-    console.log(current);
   }
-  removeAt(index) {}
+  removeAt(index) {
+    if (index >= this.size()) {
+      try {
+        throw new Error("RangeError");
+      } catch (err) {
+        console.log(err.message);
+      }
+      return;
+    }
+    let currentIndex = 0;
+    let current = this.head;
+    let previous = null;
+    while (current !== null) {
+      if (currentIndex === index) {
+        break;
+      } else {
+        currentIndex++;
+        previous = current;
+        current = current.nextNode;
+      }
+    }
+    let temp = current.nextNode;
+    if (index === 0) {
+      this.head = temp;
+    } else {
+      previous.nextNode = temp;
+    }
+  }
 }
 
 const element1 = new Node("jiraffe");
@@ -192,5 +218,5 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
-myLinkList.insertAt(4, 1, 2, 3, 4);
+myLinkList.removeAt(4);
 console.log(myLinkList.toString());
