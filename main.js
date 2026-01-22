@@ -57,6 +57,7 @@ class LinkedList {
       return undefined;
     }
   }
+
   tail() {
     if (this.head !== null) {
       let current = this.head;
@@ -66,6 +67,7 @@ class LinkedList {
       return undefined;
     }
   }
+
   getListLength(list) {
     let length = 0;
     let current = list;
@@ -75,6 +77,7 @@ class LinkedList {
     }
     return length;
   }
+
   at(index) {
     let current = this.head;
     let currentIndex = 0;
@@ -93,6 +96,7 @@ class LinkedList {
     }
     return current === null ? current : current.value;
   }
+
   pop() {
     if (this.head == null) {
       return undefined;
@@ -100,6 +104,7 @@ class LinkedList {
     let temp = this.head.nextNode;
     this.head = temp;
   }
+
   contains(value) {
     let current = this.head;
     while (current !== null) {
@@ -115,6 +120,7 @@ class LinkedList {
       return true;
     }
   }
+
   findIndex(value) {
     let current = this.head;
     let currentIndex = 0;
@@ -134,6 +140,7 @@ class LinkedList {
       return foundNode[0];
     }
   }
+
   toString() {
     let current = this.head;
     let value = "";
@@ -144,6 +151,37 @@ class LinkedList {
     value = value.concat("null");
     return value;
   }
+
+  insertAt(index, ...value) {
+    if (index >= this.size()) {
+      try {
+        throw new Error("RangeError");
+      } catch (err) {
+        console.log(err.message);
+      }
+      return;
+    }
+    let currentIndex = 0;
+    let current = this.head;
+    while (current !== null) {
+      if (currentIndex === index) {
+        break;
+      } else {
+        currentIndex++;
+        current = current.nextNode;
+      }
+    }
+    let temp = current.nextNode;
+    current.nextNode = null;
+    value.forEach(function (data) {
+      const nNode = new Node(data);
+      current.nextNode = nNode;
+      current = current.nextNode;
+    });
+    current.nextNode = temp;
+    console.log(current);
+  }
+  removeAt(index) {}
 }
 
 const element1 = new Node("jiraffe");
@@ -154,4 +192,5 @@ const myLinkList = new LinkedList(element1);
 myLinkList.append("maung");
 myLinkList.prepend("ucing");
 
+myLinkList.insertAt(4, 1, 2, 3, 4);
 console.log(myLinkList.toString());
